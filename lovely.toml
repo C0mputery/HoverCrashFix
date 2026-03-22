@@ -1,0 +1,12 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "engine/ui.lua"
+pattern = "if self.UIT == G.UIT.O and not self.config.no_role then"
+position = "at"
+payload = "if self.UIT == G.UIT.O and not self.config.no_role and self.config.object then"
+match_indent = true
